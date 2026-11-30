@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { NextRequest } from 'next/server';
-import { prisma } from '@/lib/prisma';
+import { prisma, PUBLISHED } from '@/lib/prisma';
+import type { TreatmentType } from '@prisma/client';
 import { treatmentTypeLabel } from '@/lib/utils';
 
 // Simple in-memory rate limiter: max 30 requests per IP per minute
@@ -75,10 +76,32 @@ export async function GET(request: NextRequest) {
     });
   }
 
-  if (!regimens.length) return NextResponse.json([]);
+  // Søk også på kreftgruppe (navn og beskrivelse, f.eks. «brystkreft», «tykktarm»)
+  // og behandlingstype (f.eks. «immunterapi», «cellegift»). Treff på kurnavn
+  // og virkestoff kommer først.
+  const types = matchTreatmentTypes(q);
+  const byGroupOrType = await prisma.regimen.findMany({
+    where: {
+      ...PUBLISHED,
+      OR: [
+        { tumorGroup: { name: { contains: q, mode: 'insensitive' } } },
+        { tumorGroup: { description: { contains: q, mode: 'insensitive' } } },
+        ...(types.length ? [{ treatmentType: { in: types } }] : []),
+      ],
+    },
+    orderBy: [{ sortOrder: 'asc' }, { name: 'asc' }],
+    select: { id: true },
+    take: 20,
+  });
+  const seen = new Set(regimens.map((r) => r.id));
+  const ids = [
+    ...regimens.map((r) => r.id),
+    ...byGroupOrType.map((r) => r.id).filter((id) => !seen.has(id)),
+  ].slice(0, 10);
+
+  if (!ids.length) return NextResponse.json([]);
 
   // Fetch tumor groups for matched regimens
-  const ids = regimens.map((r) => r.id);
   const full = await prisma.regimen.findMany({
     where: { id: { in: ids } },
     include: { tumorGroup: true },
@@ -99,6 +122,21 @@ export async function GET(request: NextRequest) {
       tumorGroupName: r.tumorGroup.name,
       treatmentType: treatmentTypeLabel(r.treatmentType),
     }))
+  );
+}
+
+/** Behandlingstyper som passer søket, f.eks. «immun» → IMMUNOTHERAPY. */
+function matchTreatmentTypes(q: string): TreatmentType[] {
+  const lower = q.toLowerCase();
+  const words: Record<TreatmentType, string[]> = {
+    CHEMOTHERAPY: ['cellegift', 'kjemoterapi', 'cytostatika'],
+    IMMUNOTHERAPY: ['immunterapi', 'immunbehandling', 'immunoterapi'],
+    TARGETED_THERAPY: ['målrettet', 'målretta'],
+    HORMONE_THERAPY: ['hormonbehandling', 'hormonterapi'],
+    COMBINATION: ['kombinasjonsbehandling'],
+  };
+  return (Object.keys(words) as TreatmentType[]).filter((t) =>
+    words[t].some((w) => w.startsWith(lower) || lower.startsWith(w))
   );
 }
 

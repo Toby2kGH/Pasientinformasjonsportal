@@ -137,10 +137,16 @@ export default function PatientInfoSheet({ regimen }: PatientInfoSheetProps) {
               <p className="font-semibold text-amber-800">Ingen avdeling valgt</p>
               <p className="text-sm text-amber-700 mt-0.5">
                 Pasientarket vil bli skrevet ut <strong>uten kontaktinformasjon</strong> i bunnen.
-                Velg sykehus og avdeling i sidepanelet til høyre for å inkludere telefonnummer
-                og åpningstider.
+                Velg sykehus og avdeling for å få med telefonnummer og åpningstider.
               </p>
-              <div className="flex gap-2 mt-3">
+              <div className="flex flex-wrap gap-2 mt-3">
+                <a
+                  href="#sykehusvelger"
+                  onClick={() => setShowPrintWarning(false)}
+                  className="text-xs bg-amber-600 text-white rounded px-3 py-1.5 hover:bg-amber-700 transition-colors"
+                >
+                  Velg sykehus
+                </a>
                 <button
                   onClick={printAnyway}
                   className="text-xs border border-amber-400 text-amber-700 rounded px-3 py-1.5 hover:bg-amber-100 transition-colors"
@@ -171,22 +177,19 @@ export default function PatientInfoSheet({ regimen }: PatientInfoSheetProps) {
           )}
         </button>
         {!selected && (
-          <p className="text-xs text-amber-600 mt-1.5 flex items-center gap-1">
+          <p className="text-xs text-amber-700 mt-1.5 flex items-center gap-1">
             <AlertTriangle size={11} />
-            Velg sykehus i sidepanelet for å få kontaktinfo på utskriften
+            Ingen sykehus valgt.{' '}
+            <a href="#sykehusvelger" className="underline hover:text-amber-900">
+              Velg sykehus
+            </a>{' '}
+            for å få kontaktinfo på utskriften.
           </p>
         )}
       </div>
 
       {/* ── ARTICLE HEADER ────────────────────────────────────── */}
       <header className="mb-6 pb-6 border-b border-gray-200">
-        <div className="flex flex-wrap items-center gap-2 mb-2 text-sm text-gray-500">
-          <a href={`/${regimen.tumorGroup.slug}`} className="hover:text-medical-blue">
-            {regimen.tumorGroup.name}
-          </a>
-          <span>›</span>
-        </div>
-
         <h1 className="font-serif text-2xl sm:text-3xl font-bold text-gray-900 mb-3">
           Behandling med {regimen.name}
         </h1>
@@ -252,7 +255,7 @@ export default function PatientInfoSheet({ regimen }: PatientInfoSheetProps) {
 
       {/* ── PREMEDICATION ─────────────────────────────────────── */}
       {regimen.premedication.length > 0 && (
-        <section className="my-6 bg-blue-50 border border-blue-200 rounded-xl p-4">
+        <section className="print-keep my-6 bg-blue-50 border border-blue-200 rounded-xl p-4">
           <h2 className="font-serif font-semibold text-medical-blue mb-3">Medisiner du får i forkant</h2>
           <div className="space-y-2">
             {[...regimen.premedication].sort((a, b) => a.sortOrder - b.sortOrder).map((pm, i) => (
@@ -278,7 +281,7 @@ export default function PatientInfoSheet({ regimen }: PatientInfoSheetProps) {
             {section.title}
           </h2>
           <div
-            className="prose-medical text-gray-700 text-sm leading-relaxed space-y-2"
+            className="prose-medical text-gray-800 text-base leading-relaxed space-y-2"
             dangerouslySetInnerHTML={{ __html: formatMarkdown(section.content) }}
           />
         </section>

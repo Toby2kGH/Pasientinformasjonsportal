@@ -67,9 +67,10 @@ export default function SearchBar() {
     } else if (e.key === 'ArrowUp') {
       e.preventDefault();
       setActiveIdx((i) => Math.max(i - 1, 0));
-    } else if (e.key === 'Enter' && activeIdx >= 0) {
+    } else if (e.key === 'Enter') {
+      // Enter åpner markert treff, ellers det første
       e.preventDefault();
-      select(results[activeIdx]);
+      select(results[activeIdx >= 0 ? activeIdx : 0]);
     } else if (e.key === 'Escape') {
       setOpen(false);
       setActiveIdx(-1);
@@ -98,9 +99,11 @@ export default function SearchBar() {
         <input
           ref={inputRef}
           id={inputId}
-          type="search"
+          type="text"
+          inputMode="search"
+          enterKeyHint="search"
           role="combobox"
-          aria-label="Søk etter kur, virkestoff eller behandlingstype"
+          aria-label="Søk etter kur, virkestoff, krefttype eller behandlingstype"
           aria-expanded={isDropdownOpen}
           aria-controls={isDropdownOpen ? listboxId : undefined}
           aria-activedescendant={activeIdx >= 0 ? `search-item-${activeIdx}` : undefined}
@@ -110,7 +113,7 @@ export default function SearchBar() {
           onChange={(e) => { setQuery(e.target.value); setOpen(true); setActiveIdx(-1); }}
           onFocus={() => setOpen(true)}
           onKeyDown={handleKeyDown}
-          placeholder="Søk etter kur, virkestoff eller behandlingstype…"
+          placeholder="Søk etter kur, virkestoff, krefttype eller behandlingstype…"
           className="flex-1 outline-none text-gray-900 placeholder-gray-400 bg-transparent"
         />
         {query && (
@@ -138,7 +141,8 @@ export default function SearchBar() {
           )}
           {!loading && results.length === 0 && (
             <li role="option" aria-selected="false" className="p-4 text-sm text-gray-500">
-              Ingen treff på &quot;{query}&quot;
+              Ingen treff på «{query}». Prøv kurnavn (f.eks. FOLFOX), virkestoff,
+              krefttype (f.eks. brystkreft) eller behandlingstype (f.eks. immunterapi).
             </li>
           )}
           {results.map((r, i) => (

@@ -27,11 +27,6 @@
       "name": "Søk kurer",
       "url": "/?focus=search",
       "description": "Søk etter behandlingsregimer"
-    },
-    {
-      "name": "Innstillinger",
-      "url": "/innstillinger",
-      "description": "Velg favoritt-sykehus"
     }
   ]
 }

@@ -34,24 +34,13 @@ export function administrationRouteLabel(route: AdministrationRoute): string {
 
 export function sideEffectFreqLabel(freq: SideEffectFreq): string {
   const labels: Record<SideEffectFreq, string> = {
-    VERY_COMMON: 'Svært vanlig (>10%)',
-    COMMON: 'Vanlig (1–10%)',
-    UNCOMMON: 'Mindre vanlig (0,1–1%)',
-    RARE: 'Sjelden (<0,1%)',
+    VERY_COMMON: 'Svært vanlig (flere enn 1 av 10)',
+    COMMON: 'Vanlig (1 til 10 av 100)',
+    UNCOMMON: 'Mindre vanlig (1 til 10 av 1000)',
+    RARE: 'Sjelden (færre enn 1 av 1000)',
     VARIABLE: 'Varierer',
   };
   return labels[freq];
-}
-
-export function sideEffectFreqColor(freq: SideEffectFreq): string {
-  const colors: Record<SideEffectFreq, string> = {
-    VERY_COMMON: 'bg-red-50 border-red-200 text-red-800',
-    COMMON: 'bg-orange-50 border-orange-200 text-orange-800',
-    UNCOMMON: 'bg-yellow-50 border-yellow-200 text-yellow-800',
-    RARE: 'bg-gray-50 border-gray-200 text-gray-600',
-    VARIABLE: 'bg-blue-50 border-blue-200 text-blue-800',
-  };
-  return colors[freq];
 }
 
 export function alertUrgencyLabel(urgency: AlertUrgency): string {

@@ -7,13 +7,16 @@ som demo.
 Demoen viser funksjonalitet en nasjonal løsning bør ha:
 
 - **Én nasjonal tekst per kur**, med lokal kontaktinformasjon på utskriften
-- **Godkjenning av to ulike personer** før en kur blir synlig (fireøyeprinsippet)
+- **Godkjenning av to ulike personer** før en kur blir synlig (fireøyeprinsippet). Godkjennerne
+  leser kuren i en forhåndsvisning før de godkjenner.
 - **Bare godkjente kurer vises offentlig.** Utkast, kurer til gjennomgang og arkiverte kurer
   vises ikke og kan ikke skrives ut.
 - **Varsler etter hvor mye det haster** (akutt, haster, snart, ved neste time). Hva pasienten
   skal gjøre, står i hvert varsel.
 - **Endringslogg** for godkjenningssteg
-- Søk på kurnavn, virkestoff og handelsnavn
+- Søk på kurnavn, virkestoff, handelsnavn, krefttype og behandlingstype
+- **Utskrift som tåler svart-hvitt**: varselboksen er lesbar også uten bakgrunnsfarger, og
+  avdelingens telefonnumre står øverst i den
 
 ## Innhold i demoen
 

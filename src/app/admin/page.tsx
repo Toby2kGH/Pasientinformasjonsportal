@@ -105,7 +105,20 @@ export default async function AdminPage() {
                           {r.name}
                         </Link>
                       ) : (
-                        <span className="font-medium text-gray-700">{r.name}</span>
+                        <Link
+                          href={`/admin/forhandsvisning/${r.id}`}
+                          className="font-medium text-medical-blue hover:underline"
+                        >
+                          {r.name}
+                        </Link>
+                      )}
+                      {r.publishStatus !== 'APPROVED' && r.publishStatus !== 'ARCHIVED' && (
+                        <Link
+                          href={`/admin/forhandsvisning/${r.id}`}
+                          className="block text-xs text-medical-blue underline mt-0.5"
+                        >
+                          Les før du godkjenner
+                        </Link>
                       )}
                       <p className="text-xs text-gray-400">{r.tumorGroup.name}</p>
                       {r.publishStatus === 'PENDING_REVIEW' && r.approvedByFirst && (
@@ -127,6 +140,7 @@ export default async function AdminPage() {
                     <td className="p-3">
                       <ApproveButton
                         regimenId={r.id}
+                        regimenName={r.name}
                         publishStatus={r.publishStatus}
                         approvedByFirst={r.approvedByFirst}
                       />

@@ -62,7 +62,9 @@ export default async function RegimenPage({ params }: Props) {
 
         {/* Sidebar */}
         <aside className="no-print lg:w-72 shrink-0 space-y-4">
-          <HospitalSelector position="sidebar" showSetFavorite />
+          <div id="sykehusvelger" className="scroll-mt-24">
+            <HospitalSelector position="sidebar" showSetFavorite />
+          </div>
 
           {/* Version info */}
           <div className="bg-gray-50 border border-gray-200 rounded-xl p-4 text-xs text-gray-500 space-y-1">

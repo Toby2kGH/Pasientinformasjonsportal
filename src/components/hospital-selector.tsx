@@ -103,6 +103,23 @@ export default function HospitalSelector({
 
   const content = (
     <div className="space-y-4">
+      {selected && (
+        <div className="p-2 bg-blue-50 rounded-lg text-xs flex items-start justify-between gap-2" aria-label="Valgt sykehus">
+          <div>
+            <p className="font-medium">{selected.hospitalName}</p>
+            <p className="text-gray-500">{selected.departmentName}</p>
+          </div>
+          <button
+            onClick={() => {
+              setSelected(null);
+              setSelectedRegionId(''); setSelectedHospitalId(''); setSelectedDeptId('');
+            }}
+            className="text-gray-500 hover:text-red-600 underline shrink-0"
+          >
+            Fjern
+          </button>
+        </div>
+      )}
       {/* Region */}
       <div>
         <label htmlFor={regionId} className="block text-sm font-medium text-gray-700 mb-1">
@@ -131,7 +148,12 @@ export default function HospitalSelector({
           <select
             id={hospitalId}
             value={selectedHospitalId}
-            onChange={(e) => { setSelectedHospitalId(e.target.value); setSelectedDeptId(''); }}
+            onChange={(e) => {
+              setSelectedHospitalId(e.target.value);
+              // Har sykehuset bare én avdeling, velg den med en gang
+              const depts = currentRegion?.hospitals.find((h) => h.id === e.target.value)?.departments ?? [];
+              setSelectedDeptId(depts.length === 1 ? depts[0].id : '');
+            }}
             className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-medical-blue"
             aria-required="true"
           >
@@ -178,6 +200,10 @@ export default function HospitalSelector({
           {currentDept.phoneNumber && <p className="text-gray-600 mt-1">📞 {currentDept.phoneNumber}</p>}
         </div>
       )}
+
+      <p className="text-xs text-gray-500">
+        Valget lagres bare i denne nettleseren og brukes på alle pasientark.
+      </p>
 
       <button
         onClick={handleConfirm}
@@ -233,12 +259,6 @@ export default function HospitalSelector({
       <h3 className="font-serif font-semibold text-medical-blue mb-3 text-sm" id="sidebar-hospital-title">
         🏥 Velg sykehus
       </h3>
-      {selected && (
-        <div className="mb-3 p-2 bg-blue-50 rounded-lg text-xs" aria-label="Valgt sykehus">
-          <p className="font-medium">{selected.hospitalName}</p>
-          <p className="text-gray-500">{selected.departmentName}</p>
-        </div>
-      )}
       <div role="group" aria-labelledby="sidebar-hospital-title">
         {content}
       </div>
