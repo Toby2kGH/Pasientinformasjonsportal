@@ -84,10 +84,55 @@ h1, h2, h3, h4 {
     break-inside: avoid;
   }
 
-  /* Ensure alert box is never cut across pages */
+  /* Varselboksen må kunne leses også når nettleseren skriver ut uten
+     bakgrunnsfarger (standard i Chrome/Edge). Derfor svart tekst på hvitt,
+     og hvor mye det haster vises med rammer og fet skrift, ikke bare farge. */
+  /* Boksen kan deles mellom rader (ellers flyttes hele boksen til neste
+     side og etterlater tom plass), men hver rad holdes samlet. */
   .alert-box {
+    border: 2pt solid #000 !important;
+  }
+  .alert-box [data-keep],
+  .alert-box [data-urgency] {
     page-break-inside: avoid;
     break-inside: avoid;
+  }
+  .alert-box [data-keep] {
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+  .alert-box,
+  .alert-box * {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  .alert-box > div:first-child {
+    border-bottom: 2pt solid #000;
+  }
+  .alert-box [data-urgency] {
+    border-left: 4pt solid #000;
+  }
+  .alert-box [data-urgency="EMERGENCY"] {
+    border-left-width: 8pt;
+    font-weight: 700;
+  }
+
+  /* Bokser og kort skal ikke deles over sideskift */
+  .print-keep {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  /* Unngå tom ekstraside: skjermoppsettets minstehøyde gjelder ikke på papir */
+  body,
+  main {
+    min-height: 0 !important;
+  }
+
+  /* Pasienttekst: fast størrelse på papir */
+  .prose-medical,
+  .alert-box p {
+    font-size: 11pt !important;
   }
 
   /* Section headings stay with their content */

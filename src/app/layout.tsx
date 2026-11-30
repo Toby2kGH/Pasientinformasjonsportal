@@ -79,10 +79,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <div>
                   <h3 className="font-serif font-semibold text-lg mb-2">Ressurser</h3>
                   <ul className="text-blue-200 text-sm space-y-1">
-                    <li>Helsedirektoratet — nasjonale handlingsprogrammer</li>
-                    <li>Kreftforeningen — pasientstøtte</li>
-                    <li>Felleskatalogen — medikamentinformasjon</li>
-                    <li>kreftlex.no — forklaring av faguttrykk</li>
+                    <li><a href="https://www.helsedirektoratet.no" className="underline hover:text-white">Helsedirektoratet</a> — nasjonale handlingsprogrammer</li>
+                    <li><a href="https://www.kreftforeningen.no" className="underline hover:text-white">Kreftforeningen</a> — pasientstøtte</li>
+                    <li><a href="https://www.felleskatalogen.no" className="underline hover:text-white">Felleskatalogen</a> — medikamentinformasjon</li>
+                    <li><a href="https://kreftlex.no" className="underline hover:text-white">kreftlex.no</a> — forklaring av faguttrykk</li>
                   </ul>
                 </div>
               </div>
