@@ -50,14 +50,16 @@ i `.env`. Ellers kan hvem som helst godkjenne og arkivere kurer.
 Koden på GitHub er bare kode. For å vise demoen til andre med en lenke trengs en
 vertstjeneste og en database. Oppsettet er laget for Vercel:
 
-1. Opprett en PostgreSQL-database (f.eks. Neon via Vercel Marketplace).
-2. Importer repoet som nytt prosjekt i Vercel.
-3. Sett miljøvariabler i prosjektet:
-   - `DATABASE_URL`: databasens **direkte** tilkobling (ikke «pooled»), fordi
-     migreringene trenger den
-   - `ADMIN_PASSWORD`: sett et passord, ellers kan alle med lenken godkjenne og arkivere
-4. Deploy. `npm run vercel-build` kjører migreringer, legger inn eksempeldata
+1. Importer repoet som prosjekt i Vercel (rammeverk: Next.js, ellers standardvalg).
+2. Under **Storage** i prosjektet: opprett en **Neon**-database (Postgres) og koble
+   den til prosjektet. Vercel legger da inn `DATABASE_URL` og `DATABASE_URL_UNPOOLED`.
+3. Under **Settings → Environment Variables**: sett `ADMIN_PASSWORD`, ellers kan alle
+   med lenken godkjenne og arkivere kurer.
+4. Deploy på nytt. `npm run vercel-build` (`scripts/vercel-build.sh`) bruker den
+   direkte tilkoblingen, kjører databaseoppdateringer, legger inn eksempeldata
    (bare det som mangler) og bygger appen.
+
+Annen PostgreSQL går også: sett `DATABASE_URL` til en direkte tilkobling.
 
 ## Teknisk
 
