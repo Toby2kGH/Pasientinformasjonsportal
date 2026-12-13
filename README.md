@@ -45,6 +45,22 @@ Redaksjonsverktøyet ligger på `/admin` og er åpent uten passord. Legges demoe
 adresse andre kan nå, sett `ADMIN_PASSWORD` (og eventuelt `ADMIN_USER`, standard `admin`)
 i `.env`. Ellers kan hvem som helst godkjenne og arkivere kurer.
 
+## Legge demoen ut på nett (Vercel)
+
+Koden på GitHub er bare kode. For å vise demoen til andre med en lenke trengs en
+vertstjeneste og en database. Oppsettet er laget for Vercel:
+
+1. Importer repoet som prosjekt i Vercel (rammeverk: Next.js, ellers standardvalg).
+2. Under **Storage** i prosjektet: opprett en **Neon**-database (Postgres) og koble
+   den til prosjektet. Vercel legger da inn `DATABASE_URL` og `DATABASE_URL_UNPOOLED`.
+3. Under **Settings → Environment Variables**: sett `ADMIN_PASSWORD`, ellers kan alle
+   med lenken godkjenne og arkivere kurer.
+4. Deploy på nytt. `npm run vercel-build` (`scripts/vercel-build.sh`) bruker den
+   direkte tilkoblingen, kjører databaseoppdateringer, legger inn eksempeldata
+   (bare det som mangler) og bygger appen.
+
+Annen PostgreSQL går også: sett `DATABASE_URL` til en direkte tilkobling.
+
 ## Teknisk
 
 - Next.js 14 (App Router) + TypeScript, PostgreSQL + Prisma, Tailwind CSS
